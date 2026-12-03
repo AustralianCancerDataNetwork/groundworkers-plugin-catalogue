@@ -4,9 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       groundworkers_version:
-        description: Released Groundworkers version to test
-        required: true
-        default: 0.8.0
+        description: Optional released Groundworkers version to dispatch instead of the latest in each range
+        required: false
   repository_dispatch:
     types: [groundworkers-release]
   schedule:
@@ -27,8 +26,50 @@ jobs:
           enable-cache: true
       - run: uv sync --dev
       - id: emit
+        env:
+          REQUESTED_GROUNDWORKERS: ${{ inputs.groundworkers_version || github.event.client_payload.groundworkers_version }}
         run: |
-          echo "include=$(uv run python scripts/validate_catalogue.py --matrix)" >> "$GITHUB_OUTPUT"
+          uv run --with 'packaging>=24,<27' python - <<'PY'
+          import json
+          import os
+          from urllib.request import urlopen
+
+          from packaging.specifiers import SpecifierSet
+          from packaging.version import Version
+
+          from scripts.validate_catalogue import compatibility_matrix, load_source, validate
+
+          source = load_source()
+          validate(source)
+          with urlopen("https://pypi.org/pypi/groundworkers/json", timeout=30) as response:
+              releases = json.load(response)["releases"]
+          published = {
+              Version(version)
+              for version, files in releases.items()
+              if any(not file["yanked"] for file in files)
+          }
+          published = {version for version in published if not version.is_prerelease}
+
+          value = os.environ["REQUESTED_GROUNDWORKERS"].strip()
+          requested = Version(value) if value else None
+          if requested is not None and requested not in published:
+              raise SystemExit(f"Groundworkers {requested} is not a stable release on PyPI")
+
+          include = []
+          for entry in compatibility_matrix(source)["include"]:
+              supported = SpecifierSet(entry["groundworkers"])
+              if requested is not None and requested not in supported:
+                  print(f"Skipping {entry['id']}: {requested} is outside {supported}")
+                  continue
+              matching = list(supported.filter(published, prereleases=False))
+              if not matching:
+                  raise SystemExit(f"No stable Groundworkers release for {entry['id']} in {supported}")
+              version = requested if requested is not None else max(matching)
+              include.append({**entry, "groundworkers_version": str(version)})
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("include=" + json.dumps(include, separators=(",", ":")), file=output)
+          PY
 
   dispatch:
     needs: matrix
@@ -46,7 +87,7 @@ jobs:
           repository: ${{ matrix.repository }}
           event-type: groundworkers-compatibility
           client-payload: >-
-            {"groundworkers_version":"${{ inputs.groundworkers_version || github.event.client_payload.groundworkers_version || '0.8.0' }}",
+            {"groundworkers_version":${{ toJSON(matrix.groundworkers_version) }},
             "python_versions":${{ toJSON(matrix.python_versions) }},
             "catalogue_id":"${{ matrix.id }}",
             "test_profile":"${{ matrix.test_profile }}",
