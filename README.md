@@ -11,7 +11,7 @@ The table below is generated from the canonical catalogue. The status symbol is 
 <!-- BEGIN GENERATED PLUGIN STATUS -->
 | Component | Visibility | Kind | Target version | Groundworkers compatibility | CI status |
 | --- | --- | --- | --- | --- | --- |
-| Groundworkers | public | host | `0.8.0` | `host` | — |
+| Groundworkers | public | host | `0.13.1` | `host` | — |
 | Groundskeeping | public | host | `0.9.1` | `host` | — |
 | Groundstore | public | host | `0.5.0` | `host` | — |
 | OHDSI Prompt Registry | public | runtime-plugin | `0.5.0` | `>=0.7.1,<1.0` | [![compatibility](https://github.com/AustralianCancerDataNetwork/ohdsi-prompt-registry/actions/workflows/compatibility.yml/badge.svg?branch=main)](https://github.com/AustralianCancerDataNetwork/ohdsi-prompt-registry/actions) |
@@ -83,7 +83,10 @@ For a public component, add the repository and package metadata to the canonical
 
 ## Current release set
 
-The records target Groundworkers `0.7.1` and Python `3.12`/`3.13`. Components marked `planned` have no release recorded yet: their ranges are declared, and their compatibility is shown by the live workflow badge.
+The indexes list the Groundworkers and Python versions checked for each
+component, with a result for each recorded check. The README badge links to
+the component's latest CI runs. See the [compatibility guide](docs/compatibility.md)
+for how to run checks and record their results.
 
 ### Planned phenotype components
 

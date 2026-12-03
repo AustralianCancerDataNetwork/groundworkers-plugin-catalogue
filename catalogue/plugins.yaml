@@ -4,7 +4,7 @@ catalogue:
   id: groundworkers
   title: Groundworkers Plugin Catalogue
   description: Curated components that extend or support Groundworkers.
-  target_groundworkers: 0.8.0
+  target_groundworkers: 0.13.1
   target_python: ["3.12", "3.13"]
 
 plugins:
@@ -25,8 +25,8 @@ plugins:
     distribution:
       channel: pypi
       name: groundworkers
-      version: 0.8.0
-      install: uv add groundworkers==0.8.0
+      version: 0.13.1
+      install: uv add groundworkers==0.13.1
     compatibility:
       groundworkers: null
       python: ">=3.12,<3.14"
@@ -122,6 +122,15 @@ plugins:
       tested:
         - groundworkers: 0.7.1
           python: ["3.12", "3.13"]
+          status: pass
+        - groundworkers: 0.12.0
+          python: ["3.12", "3.13"]
+          status: fail
+        - groundworkers: 0.13.0
+          python: ["3.12", "3.13"]
+          status: fail
+        - groundworkers: 0.13.1
+          python: ["3.12", "3.13"]
           status: planned
       workflow: https://github.com/AustralianCancerDataNetwork/ohdsi-prompt-registry/actions
       workflow_file: compatibility.yml
@@ -189,6 +198,15 @@ plugins:
       tested:
         - groundworkers: 0.7.1
           python: ["3.12", "3.13"]
+          status: pass
+        - groundworkers: 0.12.0
+          python: ["3.12", "3.13"]
+          status: pass
+        - groundworkers: 0.13.0
+          python: ["3.12", "3.13"]
+          status: pass
+        - groundworkers: 0.13.1
+          python: ["3.12", "3.13"]
           status: planned
       workflow: https://github.com/AustralianCancerDataNetwork/omop-concept-grounding/actions
       workflow_file: compatibility.yml
@@ -252,6 +270,15 @@ plugins:
       matrix_enabled: true
       tested:
         - groundworkers: 0.7.1
+          python: ["3.12", "3.13"]
+          status: pass
+        - groundworkers: 0.12.0
+          python: ["3.12", "3.13"]
+          status: pass
+        - groundworkers: 0.13.0
+          python: ["3.12", "3.13"]
+          status: pass
+        - groundworkers: 0.13.1
           python: ["3.12", "3.13"]
           status: planned
       workflow: https://github.com/AustralianCancerDataNetwork/comparator-recommender/actions
