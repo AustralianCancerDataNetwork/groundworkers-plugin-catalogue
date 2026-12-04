@@ -119,7 +119,7 @@
         "json-schema-validation"
       ],
       "compatibility": {
-        "groundworkers": ">=0.7.1,<1.0",
+        "groundworkers": ">=0.13.1,<1.0",
         "matrix_enabled": true,
         "python": ">=3.12,<3.14",
         "test_profile": "runtime-discovery",
@@ -154,7 +154,7 @@
               "3.12",
               "3.13"
             ],
-            "status": "planned"
+            "status": "pass"
           }
         ],
         "workflow": "https://github.com/AustralianCancerDataNetwork/ohdsi-prompt-registry/actions",
@@ -165,9 +165,9 @@
       ],
       "distribution": {
         "channel": "pypi",
-        "install": "uv add ohdsi-prompt-registry==0.5.0",
+        "install": "uv add ohdsi-prompt-registry==0.5.2",
         "name": "ohdsi-prompt-registry",
-        "version": "0.5.0"
+        "version": "0.5.2"
       },
       "id": "ohdsi-prompt-registry",
       "kind": "runtime-plugin",
@@ -263,7 +263,7 @@
               "3.12",
               "3.13"
             ],
-            "status": "planned"
+            "status": "pass"
           }
         ],
         "workflow": "https://github.com/AustralianCancerDataNetwork/omop-concept-grounding/actions",
@@ -273,22 +273,22 @@
         "ohdsi-prompt-registry"
       ],
       "distribution": {
-        "channel": "git",
-        "install": "uv add \"omop-concept-grounding @ git+ssh://git@github.com/AustralianCancerDataNetwork/omop-concept-grounding.git@v0.1.0\"",
+        "channel": "pypi",
+        "install": "uv add omop-concept-grounding==0.3.2",
         "name": "omop-concept-grounding",
-        "version": "0.1.0"
+        "version": "0.3.2"
       },
       "id": "omop-concept-grounding",
       "kind": "prompt-pack",
       "repository": {
-        "access": "private",
+        "access": "public",
         "slug": "AustralianCancerDataNetwork/omop-concept-grounding",
         "url": "https://github.com/AustralianCancerDataNetwork/omop-concept-grounding.git"
       },
-      "status": "planned",
+      "status": "released",
       "summary": "Reviewed prompt workflow and schemas for verified OMOP concept grounding.",
       "title": "OMOP Concept Grounding",
-      "visibility": "private"
+      "visibility": "public"
     },
     {
       "capabilities": [
@@ -334,7 +334,7 @@
         "maintenance-preparation"
       ],
       "compatibility": {
-        "groundworkers": ">=0.7.1,<1.0",
+        "groundworkers": ">=0.13.0,<1.0",
         "matrix_enabled": true,
         "python": ">=3.12,<3.14",
         "test_profile": "runtime-discovery",
@@ -369,7 +369,7 @@
               "3.12",
               "3.13"
             ],
-            "status": "planned"
+            "status": "pass"
           }
         ],
         "workflow": "https://github.com/AustralianCancerDataNetwork/comparator-recommender/actions",
@@ -381,22 +381,22 @@
         "omop-llm"
       ],
       "distribution": {
-        "channel": "git",
-        "install": "uv add \"comparator-recommender @ git+ssh://git@github.com/AustralianCancerDataNetwork/comparator-recommender.git@v0.1.0\"",
+        "channel": "pypi",
+        "install": "uv add comparator-recommender==0.3.2",
         "name": "comparator-recommender",
-        "version": "0.1.0"
+        "version": "0.3.2"
       },
       "id": "comparator-recommender",
       "kind": "runtime-plugin",
       "repository": {
-        "access": "private",
+        "access": "public",
         "slug": "AustralianCancerDataNetwork/comparator-recommender",
         "url": "https://github.com/AustralianCancerDataNetwork/comparator-recommender.git"
       },
-      "status": "planned",
+      "status": "released",
       "summary": "Recommends pairwise comparator cohorts from a prepared catalogue.",
       "title": "Comparator Recommender",
-      "visibility": "private"
+      "visibility": "public"
     },
     {
       "capabilities": [

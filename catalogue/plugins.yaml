@@ -112,10 +112,10 @@ plugins:
     distribution:
       channel: pypi
       name: ohdsi-prompt-registry
-      version: 0.5.0
-      install: uv add ohdsi-prompt-registry==0.5.0
+      version: 0.5.2
+      install: uv add ohdsi-prompt-registry==0.5.2
     compatibility:
-      groundworkers: ">=0.7.1,<1.0"
+      groundworkers: ">=0.13.1,<1.0"
       python: ">=3.12,<3.14"
       test_profile: runtime-discovery
       matrix_enabled: true
@@ -131,7 +131,7 @@ plugins:
           status: fail
         - groundworkers: 0.13.1
           python: ["3.12", "3.13"]
-          status: planned
+          status: pass
       workflow: https://github.com/AustralianCancerDataNetwork/ohdsi-prompt-registry/actions
       workflow_file: compatibility.yml
     dependencies:
@@ -174,9 +174,9 @@ plugins:
   - id: omop-concept-grounding
     title: OMOP Concept Grounding
     summary: Reviewed prompt workflow and schemas for verified OMOP concept grounding.
-    visibility: private
+    visibility: public
     kind: prompt-pack
-    status: planned
+    status: released
     capabilities:
       - concept-mapping
       - prompt-pack
@@ -184,12 +184,12 @@ plugins:
     repository:
       url: https://github.com/AustralianCancerDataNetwork/omop-concept-grounding.git
       slug: AustralianCancerDataNetwork/omop-concept-grounding
-      access: private
+      access: public
     distribution:
-      channel: git
+      channel: pypi
       name: omop-concept-grounding
-      version: 0.1.0
-      install: uv add "omop-concept-grounding @ git+ssh://git@github.com/AustralianCancerDataNetwork/omop-concept-grounding.git@v0.1.0"
+      version: 0.3.2
+      install: uv add omop-concept-grounding==0.3.2
     compatibility:
       groundworkers: ">=0.7.1,<1.0"
       python: ">=3.12,<3.14"
@@ -207,7 +207,7 @@ plugins:
           status: pass
         - groundworkers: 0.13.1
           python: ["3.12", "3.13"]
-          status: planned
+          status: pass
       workflow: https://github.com/AustralianCancerDataNetwork/omop-concept-grounding/actions
       workflow_file: compatibility.yml
     dependencies:
@@ -247,9 +247,9 @@ plugins:
   - id: comparator-recommender
     title: Comparator Recommender
     summary: Recommends pairwise comparator cohorts from a prepared catalogue.
-    visibility: private
+    visibility: public
     kind: runtime-plugin
-    status: planned
+    status: released
     capabilities:
       - comparator-recommendation
       - cohort-similarity
@@ -257,14 +257,14 @@ plugins:
     repository:
       url: https://github.com/AustralianCancerDataNetwork/comparator-recommender.git
       slug: AustralianCancerDataNetwork/comparator-recommender
-      access: private
+      access: public
     distribution:
-      channel: git
+      channel: pypi
       name: comparator-recommender
-      version: 0.1.0
-      install: uv add "comparator-recommender @ git+ssh://git@github.com/AustralianCancerDataNetwork/comparator-recommender.git@v0.1.0"
+      version: 0.3.2
+      install: uv add comparator-recommender==0.3.2
     compatibility:
-      groundworkers: ">=0.7.1,<1.0"
+      groundworkers: ">=0.13.0,<1.0"
       python: ">=3.12,<3.14"
       test_profile: runtime-discovery
       matrix_enabled: true
@@ -280,7 +280,7 @@ plugins:
           status: pass
         - groundworkers: 0.13.1
           python: ["3.12", "3.13"]
-          status: planned
+          status: pass
       workflow: https://github.com/AustralianCancerDataNetwork/comparator-recommender/actions
       workflow_file: compatibility.yml
     dependencies:
