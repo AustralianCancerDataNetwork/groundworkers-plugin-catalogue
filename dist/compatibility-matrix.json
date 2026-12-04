@@ -2,7 +2,7 @@
   "groundworkers": "0.13.1",
   "include": [
     {
-      "groundworkers": ">=0.7.1,<1.0",
+      "groundworkers": ">=0.13.1,<1.0",
       "id": "ohdsi-prompt-registry",
       "kind": "runtime-plugin",
       "python": ">=3.12,<3.14",
@@ -26,7 +26,7 @@
       "test_profile": "prompt-pack-install"
     },
     {
-      "groundworkers": ">=0.7.1,<1.0",
+      "groundworkers": ">=0.13.0,<1.0",
       "id": "comparator-recommender",
       "kind": "runtime-plugin",
       "python": ">=3.12,<3.14",
